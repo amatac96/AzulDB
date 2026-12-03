@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AzulDB — La base de datos con Git para tus datos</title>
+<meta name="description" content="AzulDB es un motor SQL compatible con PostgreSQL que versiona tus datos: guarda versiones, compara cambios, crea ramas y vuelve atrás. Alfa cerrada.">
+<link rel="icon" href="assets/azuldb-icon.svg" type="image/svg+xml">
+<meta property="og:title" content="AzulDB">
+<meta property="og:description" content="La base de datos con Git para tus datos.">
+<meta property="og:image" content="assets/azuldb-logo-h256.png">
+<link rel="stylesheet" href="style.css">
+<script>
+  (function () {
+    var saved = localStorage.getItem("azuldb-lang");
+    var lang = saved || ((navigator.language || "en").toLowerCase().indexOf("es") === 0 ? "es" : "en");
+    document.documentElement.setAttribute("data-lang", lang);
+    document.documentElement.lang = lang;
+    var theme = localStorage.getItem("azuldb-theme");
+    if (theme) document.documentElement.setAttribute("data-theme", theme);
+  })();
+</script>
+</head>
+<body>
+
+<div class="alpha-bar">
+  <span class="pill">ALFA</span>
+  <span lang="es">AzulDB está en alfa cerrada y aún no puede descargarse. La versión pública llegará próximamente.</span>
+  <span lang="en">AzulDB is in closed alpha and cannot be downloaded yet. The public release is coming soon.</span>
+</div>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="AzulDB">
+    <img class="logo logo-light" src="assets/azuldb-logo.svg" alt="AzulDB">
+    <img class="logo logo-dark" src="assets/azuldb-logo-on-dark.svg" alt="AzulDB">
+  </a>
+  <nav class="links">
+    <a href="#funciones"><span lang="es">Funciones</span><span lang="en">Features</span></a>
+    <a href="#git"><span lang="es">Git para datos</span><span lang="en">Git for data</span></a>
+    <a href="#manada"><span lang="es">La manada</span><span lang="en">The pack</span></a>
+    <a href="#estado"><span lang="es">Estado</span><span lang="en">Status</span></a>
+    <a href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+  </nav>
+  <div class="tools">
+    <button class="btn-ghost" id="lang-btn" type="button" aria-label="Language / Idioma">
+      <span lang="es">EN</span><span lang="en">ES</span>
+    </button>
+    <button class="btn-ghost" id="theme-btn" type="button" aria-label="Tema / Theme">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="hero-text">
+    <span class="badge intro" style="--d:0ms"><i></i>v1.1 · <span lang="es">Alfa cerrada</span><span lang="en">Closed alpha</span></span>
+    <h1 class="intro" style="--d:120ms">
+      <span lang="es">La base de datos con <em>Git</em> para tus datos.</span>
+      <span lang="en">The database with <em>Git</em> for your data.</span>
+    </h1>
+    <p class="lead intro" style="--d:240ms">
+      <span lang="es">AzulDB es un motor SQL compatible con PostgreSQL. Guarda versiones de tus datos, compara qué cambió, prueba en una rama y vuelve atrás cuando lo necesites.</span>
+      <span lang="en">AzulDB is a PostgreSQL-compatible SQL engine. Save versions of your data, see what changed, experiment on a branch and roll back whenever you need to.</span>
+    </p>
+    <div class="cta intro" style="--d:360ms">
+      <a class="btn" href="#git"><span lang="es">Cómo funciona</span><span lang="en">How it works</span></a>
+      <a class="btn-outline" href="#estado"><span lang="es">Estado del proyecto</span><span lang="en">Project status</span></a>
+    </div>
+  </div>
+
+  <div class="hero-art">
+    <!-- The mascot peeks over the editor. Click it. -->
+    <button class="mascot" id="mascot" type="button" aria-label="Azul">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <defs>
+          <mask id="azm-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">
+            <rect width="200" height="200" fill="#fff"/>
+            <path d="M40 112 A60 18 0 0 0 160 112" fill="none" stroke="#000" stroke-width="5"/>
+            <path d="M40 142 A60 18 0 0 0 160 142" fill="none" stroke="#000" stroke-width="5"/>
+            <ellipse cx="100" cy="50" rx="60" ry="18" fill="none" stroke="#000" stroke-width="3"/>
+          </mask>
+        </defs>
+        <g class="m-all">
+          <g class="m-body" mask="url(#azm-cut)">
+            <path d="M40 50 L40 170 A60 18 0 0 0 160 170 L160 50 Z" fill="#2563EB"/>
+            <ellipse cx="100" cy="50" rx="60" ry="18" fill="#60A5FA"/>
+          </g>
+          <path class="m-ear m-ear-l" d="M54 46 C26 42 14 76 18 106 C20 124 34 130 46 120 C40 100 42 74 54 46 Z" fill="#1E3A8A"/>
+          <path class="m-ear m-ear-r" d="M146 46 C174 42 186 76 182 106 C180 124 166 130 154 120 C160 100 158 74 146 46 Z" fill="#1E3A8A"/>
+          <g class="m-eyes"><g class="m-look">
+            <circle cx="77" cy="80" r="9.5" fill="#0B1B3F"/>
+            <circle cx="123" cy="80" r="9.5" fill="#0B1B3F"/>
+            <circle cx="80.5" cy="76.5" r="3.2" fill="#fff"/>
+            <circle cx="126.5" cy="76.5" r="3.2" fill="#fff"/>
+          </g></g>
+          <ellipse class="m-muzzle" cx="100" cy="101" rx="24" ry="13" fill="#DBEAFE"/>
+          <path class="m-tongue" d="M91 105 C91 121 95 126 100 126 C105 126 109 121 109 105 Z" fill="#F472B6"/>
+          <ellipse class="m-nose" cx="100" cy="95" rx="8" ry="5.5" fill="#0B1B3F"/>
+        </g>
+      </svg>
+    </button>
+    <div class="bubble" id="bubble" hidden></div>
+
+    <div class="window intro" style="--d:200ms">
+      <div class="window-bar"><i></i><i></i><i></i><span>AzulDB Studio — precios.sql</span></div>
+<pre class="typed"><code><span class="ln"><span class="c">-- <span lang="es">Guarda una versión antes del cambio</span><span lang="en">Save a version before the change</span></span></span>
+<span class="ln"><span class="k">SELECT</span> azul_commit(<span class="s">'antes de subir precios'</span>);</span>
+<span class="ln"> </span>
+<span class="ln"><span class="k">UPDATE</span> productos <span class="k">SET</span> precio = precio * <span class="n">1.10</span>;</span>
+<span class="ln"> </span>
+<span class="ln"><span class="c">-- <span lang="es">¿Qué cambió?</span><span lang="en">What changed?</span></span></span>
+<span class="ln"><span class="k">SELECT</span> * <span class="k">FROM</span> azul_diff(<span class="s">'v1'</span>, <span class="s">'productos'</span>);<span class="caret"></span></span></code></pre>
+      <div class="result">
+        <table>
+          <thead><tr><th>change</th><th>id</th><th>nombre</th><th>precio</th></tr></thead>
+          <tbody>
+            <tr class="chg"><td>changed</td><td>1</td><td>Café</td><td><s>45.00</s> 49.50</td></tr>
+            <tr class="chg"><td>changed</td><td>2</td><td>Té verde</td><td><s>38.00</s> 41.80</td></tr>
+            <tr class="chg"><td>changed</td><td>3</td><td>Chocolate</td><td><s>52.00</s> 57.20</td></tr>
+          </tbody>
+        </table>
+        <div class="result-foot"><span lang="es">3 filas · ¿un error? <code>azul_restore('v1', 'productos')</code></span><span lang="en">3 rows · a mistake? <code>azul_restore('v1', 'productos')</code></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="strip">
+  <div class="reveal"><strong><span lang="es">Protocolo PostgreSQL</span><span lang="en">PostgreSQL protocol</span></strong><span lang="es">Usa los drivers que ya conoces</span><span lang="en">Use the drivers you already know</span></div>
+  <div class="reveal"><strong>DBeaver · DataGrip</strong><span lang="es">Compatible con tus herramientas</span><span lang="en">Works with your tools</span></div>
+  <div class="reveal"><strong><span lang="es">Español e inglés</span><span lang="en">English and Spanish</span></strong><span lang="es">Mensajes, manuales y ayuda</span><span lang="en">Messages, manuals and help</span></div>
+  <div class="reveal"><strong><span lang="es">Un solo ejecutable</span><span lang="en">A single executable</span></strong><span lang="es">Sin dependencias externas</span><span lang="en">No external dependencies</span></div>
+</section>
+
+<section id="funciones" class="section">
+  <div class="head reveal">
+    <h2><span lang="es">Funciones</span><span lang="en">Features</span></h2>
+    <p class="sub"><span lang="es">Motor, lenguaje procedural, tareas, API y herramientas gráficas en un mismo producto.</span><span lang="en">Engine, procedural language, jobs, API and graphical tools in one product.</span></p>
+  </div>
+  <div class="grid">
+    <article class="card reveal">
+      <div class="ico"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
+      <h3>SQL</h3>
+      <p><span lang="es">JOIN, subconsultas, WITH, vistas, esquemas, transacciones MVCC, índices ordenados y numéricos exactos.</span><span lang="en">JOINs, subqueries, WITH, views, schemas, MVCC transactions, ordered indexes and exact numerics.</span></p>
+    </article>
+    <article class="card reveal">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M8 4 3 12l5 8"/><path d="m16 4 5 8-5 8"/><path d="m14 4-4 16"/></svg></div>
+      <h3>AzulPL</h3>
+      <p><span lang="es">Procedimientos, funciones, triggers, cursores y excepciones. Compatible con PL/pgSQL.</span><span lang="en">Procedures, functions, triggers, cursors and exceptions. Compatible with PL/pgSQL.</span></p>
+    </article>
+    <article class="card reveal">
+      <div class="ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M6 7.2v9.6"/><path d="M18 11.2c0 4-6 3-11 6"/></svg></div>
+      <h3><span lang="es">Git para datos</span><span lang="en">Git for data</span></h3>
+      <p><span lang="es">Versiones, consulta en el tiempo, comparación de cambios y ramas con merge por clave primaria.</span><span lang="en">Versions, time-travel queries, change comparison and branches with merge by primary key.</span></p>
+    </article>
+    <article class="card reveal">
+      <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg></div>
+      <h3>Pixie</h3>
+      <p><span lang="es">Tareas programadas con expresiones cron y copias de seguridad automáticas.</span><span lang="en">Scheduled jobs with cron expressions and automatic backups.</span></p>
+    </article>
+    <article class="card reveal">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></svg></div>
+      <h3>Charm</h3>
+      <p><span lang="es">API REST sobre tablas y funciones, con los usuarios y permisos de la base.</span><span lang="en">REST API over tables and functions, using the database's users and permissions.</span></p>
+    </article>
+    <article class="card reveal">
+      <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M9 9v11"/></svg></div>
+      <h3>AzulDB Studio</h3>
+      <p><span lang="es">Editor SQL de escritorio con explorador de objetos, resultados y ayuda integrada.</span><span lang="en">Desktop SQL editor with an object explorer, results grid and built-in help.</span></p>
+    </article>
+    <article class="card reveal">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div>
+      <h3>AzulDB Home</h3>
+      <p><span lang="es">Consola web para administrar servicio, red, usuarios, tareas y API, incluso en servidores sin pantalla.</span><span lang="en">Web console to manage the service, network, users, jobs and API, even on headless servers.</span></p>
+    </article>
+    <article class="card reveal">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+      <h3><span lang="es">Seguridad</span><span lang="en">Security</span></h3>
+      <p><span lang="es">SCRAM-SHA-256, TLS, acceso local por defecto y bloqueo tras intentos fallidos.</span><span lang="en">SCRAM-SHA-256, TLS, local-only access by default and lockout after failed attempts.</span></p>
+    </article>
+    <article class="card reveal">
+      <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg></div>
+      <h3><span lang="es">Almacenamiento</span><span lang="en">Storage</span></h3>
+      <p><span lang="es">Archivos de tabla en disco con caché y registro de escritura (WAL). Los datos pueden superar la RAM.</span><span lang="en">On-disk table files with a cache and a write-ahead log (WAL). Data can be larger than RAM.</span></p>
+    </article>
+  </div>
+</section>
+
+<section id="git" class="section alt">
+  <div class="head reveal">
+    <h2><span lang="es">Git para datos</span><span lang="en">Git for data</span></h2>
+    <p class="sub"><span lang="es">Las mismas ideas que usas con tu código, aplicadas a tus tablas.</span><span lang="en">The same ideas you use with your code, applied to your tables.</span></p>
+  </div>
+
+  <div class="graph reveal" aria-hidden="true">
+    <svg viewBox="0 0 1000 170" preserveAspectRatio="xMidYMid meet">
+      <path class="g-line g-main" d="M30 120 H970"/>
+      <path class="g-line g-branch" d="M300 120 C360 120 360 45 420 45 H640 C700 45 700 120 760 120"/>
+      <g class="g-commit" style="--d:.2s"><circle cx="90" cy="120" r="9"/><text x="90" y="155">v1</text></g>
+      <g class="g-commit" style="--d:.5s"><circle cx="300" cy="120" r="9"/><text x="300" y="155">v2</text></g>
+      <g class="g-commit b" style="--d:1.1s"><circle cx="480" cy="45" r="9"/><text x="480" y="20">pruebas</text></g>
+      <g class="g-commit b" style="--d:1.4s"><circle cx="600" cy="45" r="9"/></g>
+      <g class="g-commit" style="--d:1.2s"><circle cx="560" cy="120" r="9"/><text x="560" y="155">v3</text></g>
+      <g class="g-commit m" style="--d:2s"><circle cx="760" cy="120" r="11"/><text x="760" y="155">merge</text></g>
+      <g class="g-commit" style="--d:2.3s"><circle cx="900" cy="120" r="9"/><text x="900" y="155">v4</text></g>
+    </svg>
+  </div>
+
+  <div class="steps">
+    <div class="step reveal">
+      <span class="num">1</span>
+      <h3><span lang="es">Versiones</span><span lang="en">Versions</span></h3>
+      <p><span lang="es">Una instantánea de toda la base. Comparte los archivos que no cambian, así que ocupa muy poco.</span><span lang="en">A snapshot of the whole database. It shares the files that did not change, so it takes very little space.</span></p>
+      <pre><code><span class="k">SELECT</span> azul_commit(<span class="s">'cierre de mes'</span>);</code></pre>
+    </div>
+    <div class="step reveal">
+      <span class="num">2</span>
+      <h3><span lang="es">Consulta en el tiempo</span><span lang="en">Time travel</span></h3>
+      <p><span lang="es">Lee cualquier tabla tal como estaba en una versión anterior.</span><span lang="en">Read any table exactly as it was in an earlier version.</span></p>
+      <pre><code><span class="k">SELECT</span> * <span class="k">FROM</span> azul_at(<span class="s">'v1'</span>, <span class="s">'ventas'</span>);</code></pre>
+    </div>
+    <div class="step reveal">
+      <span class="num">3</span>
+      <h3><span lang="es">Ramas</span><span lang="en">Branches</span></h3>
+      <p><span lang="es">Una copia independiente. Te conectas a ella usando su nombre como base de datos.</span><span lang="en">An independent copy. Connect to it using its name as the database.</span></p>
+      <pre><code><span class="k">SELECT</span> azul_branch(<span class="s">'pruebas'</span>);</code></pre>
+    </div>
+    <div class="step reveal">
+      <span class="num">4</span>
+      <h3>Merge</h3>
+      <p><span lang="es">Integra los cambios fila por fila y reporta los conflictos.</span><span lang="en">Integrates the changes row by row and reports conflicts.</span></p>
+      <pre><code><span class="k">SELECT</span> azul_merge(<span class="s">'pruebas'</span>);</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="two">
+    <div class="reveal">
+      <h2>Pixie</h2>
+      <p><span lang="es">Programa SQL o procedimientos con expresiones cron. Las copias de seguridad son consistentes y se restauran con <code>azuldb restore</code>.</span><span lang="en">Schedule SQL or procedures with cron expressions. Backups are consistent and restore with <code>azuldb restore</code>.</span></p>
+      <pre class="block"><code><span class="c">-- <span lang="es">Todos los días a la 1:00</span><span lang="en">Every day at 1:00</span></span>
+<span class="k">SELECT</span> pixie_schedule(<span class="s">'cierre'</span>, <span class="s">'0 1 * * *'</span>,
+  <span class="s">'CALL cierre_del_dia()'</span>);
+
+<span class="c">-- <span lang="es">Copia diaria; conserva las últimas 7</span><span lang="en">Daily backup; keep the last 7</span></span>
+<span class="k">SELECT</span> pixie_schedule_backup(<span class="s">'backup_diario'</span>, <span class="s">'0 2 * * *'</span>, <span class="n">7</span>);</code></pre>
+    </div>
+    <div class="reveal">
+      <h2>Charm</h2>
+      <p><span lang="es">Cada tabla y función queda disponible como recurso JSON. El acceso usa los usuarios y permisos (<code>GRANT</code>) de AzulDB.</span><span lang="en">Every table and function is available as a JSON resource. Access uses AzulDB's users and permissions (<code>GRANT</code>).</span></p>
+      <pre class="block"><code><span class="k">GET</span>    /clientes?ciudad=eq.Lima&amp;order=nombre.asc
+<span class="k">POST</span>   /clientes        <span class="c">{"nombre": "Ana"}</span>
+<span class="k">PATCH</span>  /clientes?id=eq.7
+<span class="k">DELETE</span> /clientes?id=eq.7
+<span class="k">POST</span>   /rpc/total_del_mes</code></pre>
+    </div>
+  </div>
+</section>
+
+<section id="manada" class="section alt">
+  <div class="name-wrap">
+    <div class="head reveal">
+      <h2><span lang="es">La manada</span><span lang="en">The pack</span></h2>
+    </div>
+    <div class="family">
+      <div class="pet reveal">
+        <img class="pet-icon" src="assets/azuldb-icon.svg" alt="">
+        <h3>Azul</h3>
+        <span class="role"><span lang="es">El motor</span><span lang="en">The engine</span></span>
+        <p><span lang="es">Guarda tus datos, ejecuta cada consulta y cuida que nada se pierda: transacciones, índices, versiones y ramas.</span><span lang="en">Stores your data, runs every query and makes sure nothing is lost: transactions, indexes, versions and branches.</span></p>
+      </div>
+      <div class="pet reveal">
+        <img class="pet-icon small" src="assets/pixie.svg" alt="">
+        <h3>Pixie</h3>
+        <span class="role"><span lang="es">Tareas programadas</span><span lang="en">Scheduled jobs</span></span>
+        <p><span lang="es">La más pequeña y la más puntual. Ejecuta tu SQL a la hora indicada y hace las copias de seguridad por ti.</span><span lang="en">The smallest and the most punctual. Runs your SQL right on time and makes the backups for you.</span></p>
+      </div>
+      <div class="pet reveal">
+        <img class="pet-icon" src="assets/charm.svg" alt="">
+        <h3>Charm</h3>
+        <span class="role"><span lang="es">API REST</span><span lang="en">REST API</span></span>
+        <p><span lang="es">Recibe a quien llega por HTTP. Convierte tus tablas en una API JSON y solo deja pasar a quien tiene permiso.</span><span lang="en">Greets whoever arrives over HTTP. Turns your tables into a JSON API and only lets in those with permission.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="estado" class="section">
+  <div class="head reveal">
+    <h2><span lang="es">Estado del proyecto</span><span lang="en">Project status</span></h2>
+  </div>
+  <div class="status">
+    <div class="status-main reveal">
+      <img class="status-icon" src="assets/azuldb-icon.svg" alt="">
+      <span class="pill big"><span lang="es">ALFA CERRADA</span><span lang="en">CLOSED ALPHA</span> · v1.1</span>
+      <p><span lang="es">AzulDB se está probando en entornos reales y todavía no está disponible para descarga. La versión pública incluirá instaladores para Windows, Linux y macOS, y la documentación completa en español e inglés.</span><span lang="en">AzulDB is being tested in real environments and is not available for download yet. The public release will include installers for Windows, Linux and macOS, and full documentation in English and Spanish.</span></p>
+    </div>
+    <ul class="roadmap">
+      <li class="done reveal"><span lang="es">Motor SQL, transacciones y AzulPL</span><span lang="en">SQL engine, transactions and AzulPL</span></li>
+      <li class="done reveal"><span lang="es">Usuarios, permisos, esquemas y TLS</span><span lang="en">Users, permissions, schemas and TLS</span></li>
+      <li class="done reveal">AzulDB Home · AzulDB Studio</li>
+      <li class="done reveal"><span lang="es">Índices ordenados y archivos de tabla en disco</span><span lang="en">Ordered indexes and on-disk table files</span></li>
+      <li class="done reveal">Pixie · Charm · <span lang="es">Git para datos</span><span lang="en">Git for data</span></li>
+      <li class="done reveal"><span lang="es">Instalador para Windows</span><span lang="en">Windows installer</span></li>
+      <li class="next reveal"><span lang="es">Instaladores para Linux y macOS</span><span lang="en">Linux and macOS installers</span></li>
+      <li class="next reveal"><span lang="es">interval, funciones de ventana y JSON</span><span lang="en">interval, window functions and JSON</span></li>
+      <li class="next reveal"><span lang="es">Versión pública</span><span lang="en">Public release</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="contacto" class="section">
+  <div class="contact reveal">
+    <svg class="discord" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.32 4.37A19.8 19.8 0 0 0 15.4 2.8a13.7 13.7 0 0 0-.63 1.3 18.4 18.4 0 0 0-5.5 0 13 13 0 0 0-.64-1.3 19.7 19.7 0 0 0-4.93 1.53C.6 9.05-.25 13.6.17 18.1a19.9 19.9 0 0 0 6.03 3.05c.49-.67.92-1.38 1.3-2.12a12.9 12.9 0 0 1-2.04-.98l.5-.39a14.2 14.2 0 0 0 12.1 0l.5.39c-.65.39-1.33.71-2.05.98.38.74.82 1.45 1.3 2.12a19.8 19.8 0 0 0 6.04-3.05c.5-5.2-.84-9.72-3.53-13.73ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.2 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42Zm7.96 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.2 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42Z"/></svg>
+    <div class="contact-text">
+      <h2><span lang="es">¿Dudas o quieres saber más?</span><span lang="en">Questions or want to know more?</span></h2>
+      <p><span lang="es">Escríbeme por Discord para preguntas, información o para seguir el avance de AzulDB.</span><span lang="en">Message me on Discord for questions, information or to follow AzulDB's progress.</span></p>
+    </div>
+    <button class="discord-btn" id="discord-btn" type="button" data-user="amatacx">
+      <span class="user">amatacx</span>
+      <span class="hint"><span lang="es">Copiar usuario</span><span lang="en">Copy username</span></span>
+      <span class="done"><span lang="es">¡Copiado!</span><span lang="en">Copied!</span></span>
+    </button>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <img class="logo logo-light" src="assets/azuldb-logo.svg" alt="AzulDB">
+  <img class="logo logo-dark" src="assets/azuldb-logo-on-dark.svg" alt="AzulDB">
+  <span>© 2026 AzulDB · <span lang="es">Software propietario</span><span lang="en">Proprietary software</span></span>
+  <a class="foot-discord" href="#contacto">Discord: amatacx</a>
+</footer>
+
+<script src="graph.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

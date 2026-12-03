@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="Charm">
+  <defs>
+    <mask id="cut-charm" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">
+      <rect width="200" height="200" fill="#FFFFFF"/>
+      <path d="M40 112 A60 18 0 0 0 160 112" fill="none" stroke="#000000" stroke-width="5"/>
+      <path d="M40 142 A60 18 0 0 0 160 142" fill="none" stroke="#000000" stroke-width="5"/>
+      <ellipse cx="100" cy="50" rx="60" ry="18" fill="none" stroke="#000000" stroke-width="3"/>
+    </mask>
+  </defs>
+  <g mask="url(#cut-charm)">
+    <path d="M40 50 L40 170 A60 18 0 0 0 160 170 L160 50 Z" fill="#4F46E5"/>
+    <ellipse cx="100" cy="50" rx="60" ry="18" fill="#A5B4FC"/>
+  </g>
+  <path d="M54 46 C26 42 14 76 18 106 C20 124 34 130 46 120 C40 100 42 74 54 46 Z" fill="#312E81"/>
+  <path d="M146 46 C174 42 186 76 182 106 C180 124 166 130 154 120 C160 100 158 74 146 46 Z" fill="#312E81"/>
+  <circle cx="77" cy="80" r="9.5" fill="#0B1B3F"/>
+  <circle cx="123" cy="80" r="9.5" fill="#0B1B3F"/>
+  <circle cx="80.5" cy="76.5" r="3.2" fill="#FFFFFF"/>
+  <circle cx="126.5" cy="76.5" r="3.2" fill="#FFFFFF"/>
+  <ellipse cx="100" cy="101" rx="24" ry="13" fill="#DBEAFE"/>
+  <path d="M91 105 C91 121 95 126 100 126 C105 126 109 121 109 105 Z" fill="#F472B6"/>
+  <ellipse cx="100" cy="95" rx="8" ry="5.5" fill="#0B1B3F"/>
+  <path d="M42 120 C70 134 130 134 158 120 L150 134 C128 142 112 146 100 166 C88 146 72 142 50 134 Z" fill="#FBB315"/>
+  <text x="100" y="147" text-anchor="middle" font-family="Consolas, monospace" font-weight="700" font-size="17" fill="#3A2600">{ }</text>
+</svg>
